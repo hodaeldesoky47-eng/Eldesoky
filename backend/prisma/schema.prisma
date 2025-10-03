@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  points       Int      @default(0)
+  badges       Achievement[]
+  messages     Message[]
+  experiments  Experiment[]
+  role         String   @default("user")
+  createdAt    DateTime @default(now())
+}
+
+model Publication {
+  id        String   @id @default(cuid())
+  title     String
+  abstract  String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model Experiment {
+  id           String   @id @default(cuid())
+  name         String
+  parameters   Json
+  result       Json?
+  user         User     @relation(fields: [userId], references: [id])
+  userId       String
+  createdAt    DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  text      String
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime @default(now())
+}
+
+model Achievement {
+  id        String   @id @default(cuid())
+  label     String
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    String?
+  createdAt DateTime @default(now())
+}
+
+

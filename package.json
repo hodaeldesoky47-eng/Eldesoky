@@ -1,0 +1,24 @@
+{
+  "name": "space-biology-knowledge-engine",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared",
+    "tests"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/generate-filler.cjs",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm -w backend run dev",
+    "dev:frontend": "npm -w frontend run dev",
+    "lint": "echo lint placeholder"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "concurrently": "9.0.1"
+  }
+}
+
